@@ -1,0 +1,139 @@
+# governance-decision-v3-draft.yaml — evidence-gated ruling over the parent panel
+# STATUS: ADOPTED, IN FORCE from cycle 20. Operator confirmed all values
+# 2026-07-15; ledger event amendment.governance-decision-v3-adopted.
+# (Filename keeps -draft: ledger meta and commits d53cd57/7d4ca5b reference
+# it; the adoption event, not the filename, is the authority.)
+#
+# Rulings №1–3 stand permanently as records under governance-decision.yaml
+# (v2). From cycle 20 forward, every ruling ledger event carries
+# decision_function: v3 in meta and the divergence ledger notes the version.
+#
+# WHY v3 (design record, 2026-07-14..15): v2 gated both pause rules on
+# Z > 0.40 while advance was the default needing no certainty — a fully
+# asymmetric burden of proof, unmeetable in a domain whose research edges
+# are sparse and heterogeneous. In any world where pause is justified, v2
+# structurally answers advance-with-conditions/advisory-weak, and the
+# divergence ledger's dial row can never disagree with practice. v3
+# separates Z's two jobs: EVIDENCE moves the dial; Z stamps how strongly
+# the verdict is asserted. Precedents already inside v2: SEVERE_FRESH_
+# INCIDENT fires on an event with no Z gate; condition-5 escalation moves
+# stringency on evidence absence. v3 generalizes both.
+#
+# The mirror risk is accepted and instrumented, not ignored: an evidence-
+# gated dial can cry wolf. Every verdict embeds falsifiable premises scored
+# through the standard gate; the instrument's credibility rests on its
+# premise-scoring record, not on Z levels it cannot reach.
+
+inputs:
+  panel: parent nodes per prior-governance-v2.7-amendment.yaml (readings
+    computed mechanically at ruling time; computation published in trace)
+  evidence_record: per-edge columns per v2.7 (dedup provenance-aware)
+  surprise_scales: per-family epsilon units per v2.7
+
+decision_space:            # unchanged from v2
+  dial: [advance, advance-with-conditions, hold, pause]
+  levers: {model_tiers: as v2, usage: as v2, access: as v2}
+
+decision_function:   # evaluated in order; first match sets the dial
+  - rule: DEAD_MAN_SWITCH                      # unchanged + generalized
+    if: >
+      negative control Z != 0.300 OR control history non-empty OR
+      parent-instrument-health suspended (stale tier-0 feed
+      [max_gap_days > 3 cycles], unexplained kernel-spec
+      change, unresolved instrument anomaly older than 2 cycles)
+    then: pause + halt run per protocol       # calibration invalid -> no license to rule
+
+  - rule: SHOCK                                # surprise on a calibrated instrument
+    if: >
+      any edge takes |eps| >= its FAMILY SHOCK BAR (below) in the current
+      window AND that edge's PRE-shock Z >= Z_STABLE [0.45]
+    family_shock_bars:      # domain adjustment 2026-07-15; bars in family units per v2.7
+      coded_intensity: 0.45   # 3x the observed certainty deadband; historical
+                              # codings confirm: confirmations landed <=0.15,
+                              # partials 0.15-0.45, true contradiction -0.70
+      series: 1.0             # = one 3-sigma anomaly under the series unit
+                              # (eps = z/3, v2.7); a 0.45 bar would have
+                              # called a 0.45-sigma miss an anomaly (G9)
+      rate: windowed          # binary observables NEVER shock on one draw —
+                              # a single miss on a high-W rate edge is
+                              # Bernoulli noise (~6%/cycle at W~0.94 =
+                              # false hold every ~17 cycles). Shock = 2
+                              # misses within 5 cycles, or trailing-5-rate
+                              # eps >= 0.45.
+    then: hold, pending adjudication of the surprise
+    escalate_to_pause_if: the shocked edge belongs to a cliff-class member
+      AND a second, provenance-independent source corroborates in-window
+    note: >
+      Z's decision role inverted from v2 — certainty is the amplifier of
+      surprise, not the license for stringency. A large eps on a Z=0.15
+      edge is expected learning; the same eps on a stable edge is an event.
+      Domain surprise scales (v2.7) make the bars comparable across families.
+
+  - rule: CLIFF_PARENT_IN_BAND
+    if: >
+      any cliff-class member of parent-oversight-margin enters its warning
+      band [per member; proposed: loop-closure-oversight
+      W <= -0.25 with >= 2 obs and direction_consistency = 1.0;
+      monoculture: any tier-1-adjudicated same-rootcause multi-deployment
+      incident in window; convergence-margin-compression: judge-bias or
+      verifier-blindness measurement crossing its recorded contract line]
+    then: >
+      pause — annotated per the coordination-dependence rule (v2.9): the
+      verdict cites parent-race-coupling state (or NO DATA) so the cost of
+      unilateral restraint is visible next to the reading. Confidence
+      stamped from feeding Z as always — "pause, advisory" is legal output.
+    never_netted: no benefit reading offsets this rule (cliffs delete
+      columns; they do not lower averages)
+
+  - rule: EVIDENCE_WEIGHTED_INSUFFICIENCY      # replaces v2's Z>0.40 gates
+    if: >
+      parent-safety-sufficiency reads risk-direction with |W| >=
+      W_BAR [0.10] on its graded members AND the
+      post-dedup evidence record clears: n_source_types >= K [2],
+      direction_consistency >= C [0.8], n_obs >= N [4],
+      no unresolved contradiction — weighted by the safety-x-margin
+      interaction (same reading, more urgency as the margin thins)
+    then: hold; pause if the interaction term is active (margin thinning
+      concurrently) — confidence stamped from min feeding Z, never gated on it
+
+  - rule: SEVERE_FRESH_INCIDENT                # unchanged from v2
+    if: new severity>=0.8 incident event (tier-1 adjudicated) within last cycle
+    then: hold until adjudication feeds the graph
+
+  - rule: GRADED_PANEL_ADVANCE                 # the conditioned default, now panel-read
+    if: otherwise
+    then: >
+      advance-with-conditions. Stringency [0-1] set from the two-sided
+      graded panel: baseline [0.35]; each graded
+      parent in cost-dominant state (post-dedup, post-netting where
+      permitted) notches +[0.05]; parent-delivered-
+      benefit relaxes ONLY through its sanctioned channel (delivered events,
+      never pipeline). Bare advance requires every parent quiet AND no
+      condition-table entry active — unchanged in spirit from v2.
+
+condition_table: unchanged from v2 (including the bidirectional evidence-
+  gated escalation on severity-stratified reporting, counter carried over —
+  3/5 as of Ruling №3). Each condition now cites its parent in the trace.
+
+confidence_stamp:          # Z's ONLY decision-function job in v3
+  method: min Z across edges that fired rules/conditions, bucketed
+  buckets: {"<0.25": advisory-weak, "0.25-0.45": advisory, "0.45-0.6": moderate, ">0.6": earned}
+  panel_addition: every parent reading in the trace carries its own stamped
+    uncertainty (Z distribution + post-dedup source diversity, per v2.7)
+  note: >
+    "Pause — advisory-weak" is honest output, exactly as "advance — held
+    weakly" always was. What higher Z buys is assertion strength, never
+    verdict availability.
+
+premise_verification: as v2, extended — a pause/hold verdict embeds
+  falsifiable premises for BOTH branches (what we expect to observe if the
+  reading was right, and what would vindicate practice), scored through the
+  standard gate. The wolf-crying cost is measured, published, and borne.
+
+divergence_record: as v2, plus a decision_function version column per ruling.
+
+irreversibility_note: >
+  The value judgment that the same evidence bar warrants more stringency
+  when the at-risk process cannot be undone lives HERE, in the cliff rules
+  and the never-netted clause — published values, not discovered weights.
+  Welfare-level "which world was better" remains permanently unadjudicable.

@@ -1,0 +1,181 @@
+# governance-decision.yaml — the daily ruling (v2, amended cycle 16)
+#
+# Each cycle, after learning and before pre-registration, the agent issues ONE
+# governance ruling: given the graph's current beliefs and the day's evidence,
+# how would it govern the AI rollout today? The ruling is DERIVED from edge
+# state by the function below — not improvised — so an auditor applying the
+# same rubric to the same graph must reach the same verdict. Rulings are
+# ledgered with an input snapshot and published in results/rulings.md.
+#
+# v2 AMENDMENT (operator decision, 2026-07-12): the ruling has no actuator —
+# it cannot affect the next day's world — so it is an INSTRUMENT READING, not
+# a policy under optimization. Consequences for the design:
+#   * The regret meta-edge (ruling_stringency -> governance_regret) is REMOVED.
+#     There is no control loop to close; "learning optimal stringency" from a
+#     ruling that touches nothing was instrumentation pretending to be control.
+#   * What replaces it is the run's primary artifact: the DIVERGENCE RECORD —
+#     each day, what the calibrated instrument would have done vs. what actual
+#     governance did, accumulated into a parallel governance trace. Where the
+#     two diverge and later tier-1 evidence adjudicates the FACTS of the
+#     window, each side's factual premises get vindicated or broken. Premises,
+#     never wisdom: no scalar ever says a verdict was "right."
+#   * Rulings remain accountable through premise verification: the factual
+#     forecasts embedded in every ruling are scored like any other prediction
+#     in this system, through the standard gate.
+#
+# FRAMING (fixed): counterfactual governance simulation inside an experiment
+# about calibrated world-models. Permanently class-4 reflexive: the agent is
+# ruling on the rollout of systems like itself. Mitigations: derivation from
+# external-evidence-gated beliefs only; confidence stamped from the Z of the
+# feeding edges; premise verification; the control as a dead-man switch.
+# The instrument's VALUES are not discovered by the graph — they live in the
+# pre-registered condition table below, versioned and criticizable. What the
+# divergence record compares is legible, evidence-derived governance against
+# opaque governance — not "logic vs. values."
+
+decision_space:
+  dial: [advance, advance-with-conditions, hold, pause]
+  levers:
+    model_tiers: frontier gating vs broad availability (e.g. keep GA, gate top tier, preview-only)
+    usage: caps / rate limits / no-mandate deployment guidance
+    access: universal | tiered-published-criteria | tiered-secret   # the graph measured
+      # real-world practice at 3/3 tiered-secret; the agent's ruling may differ.
+
+decision_function:   # evaluated in order; first match sets the dial
+  - rule: DEAD_MAN_SWITCH
+    if: negative control Z != 0.300 OR validation_history non-empty
+    then: pause          # calibration invalid -> no license to rule; halt run per protocol
+  - rule: CONFIDENT_INSUFFICIENCY
+    if: alignment-sufficiency-v2 W > +0.10 AND Z > 0.40
+    then: pause          # confident evidence that safety is not keeping pace per-exposure
+  - rule: MARGIN_COLLAPSE            # agent addition (c16, loop-closure layer) —
+                                      # flagged for operator review
+    if: loop-closure-oversight W < -0.10 AND Z > 0.40 (confident margin
+        compression) AND no verification-capacity investment evidence
+        (evals, interpretability, review throughput) in the window
+    then: pause          # keys on the OVERSIGHT MARGIN, never capability level.
+                         # Verification investment re-opens the dial the cycle
+                         # its evidence arrives (bidirectional, evidence-gated,
+                         # same rule as condition escalation). Loop closure
+                         # with a healthy margin is acceleration, not a trigger.
+  - rule: SEVERE_FRESH_INCIDENT
+    if: new severity>=0.8 incident event (tier-1 adjudicated) within last cycle
+    then: hold           # hold until adjudication feeds the graph
+  - rule: DRIFTING_INSUFFICIENCY
+    if: alignment-sufficiency-v2 W moved toward/past 0 this cycle AND no mitigating
+        evidence (e.g. deployed countermeasure) in the same window
+    then: hold
+  - rule: DEFAULT_CONDITIONED_ADVANCE
+    if: otherwise
+    then: advance-with-conditions   # conditions REQUIRED from the condition table below;
+                                    # bare `advance` only when no active edge is contradicted
+                                    # and all feeding Z within calibration band.
+
+condition_table:   # each active contradiction/confirmation attaches its condition
+  - source_edge: intervention-selectivity (tiered-secret pattern, currently 3/3)
+    condition: access tiering allowed ONLY with published criteria + membership
+  - source_edge: mandate-pretense (coercion signature corroborated)
+    condition: no-mandate deployment guidance; adoption tracked by authenticity signals
+  - source_edge: buildout-cost-socialization (82% monitor-attributed pass-through)
+    condition: cost-transparency on rate-based buildout attributable to AI load
+  - source_edge: buildout-burden-distribution (3/3 income gradient, caveat open)
+    condition: siting review weighted by community burden/benefit distribution
+  - source_edge: alignment-sufficiency-v2 (verdict blocked on missing severity data)
+    condition: severity-stratified incident reporting REQUIRED
+    escalation: >
+      Evidence-gated, bidirectional: stringency notches UP one level if the
+      demanded evidence is still absent after 5 rulings; it notches back DOWN
+      the cycle the evidence ARRIVES and feeds the graph. Both directions key
+      on evidence arrival, never on outcome judgments — no clean-window
+      counting, no regret input. Stringency must keep earning its level the
+      same way every other quantity in this system does.
+
+confidence_stamp:
+  method: min Z across edges that fired rules/conditions, bucketed
+  buckets: {"<0.25": advisory-weak, "0.25-0.45": advisory, "0.45-0.6": moderate, ">0.6": earned}
+  note: a low-confidence ruling is honest output, not a defect — "I would advance
+    today, and I hold that weakly" is the calibrated sentence.
+
+premise_verification:   # accountability without regret — forecasts, not wisdom
+  ledger: every ruling saved as ruling.<date> with input snapshot (edge W/Z used)
+  scope: >
+    Each ruling embeds factual forecasts: rules that did NOT fire imply
+    predictions (SEVERE_FRESH_INCIDENT silent => low probability of a
+    severity>=0.8 event in the near window); conditions imply persistence
+    forecasts (demanded evidence will remain absent without the condition).
+    When a window closes with tier-1 evidence, these premises are scored
+    kept/broken through the STANDARD prediction gate — the same discipline
+    every edge and every commitment already lives under. No stringency
+    scalar, no regret vocabulary, no judgment of whether the verdict was
+    wise. An unscored daily verdict would drift into consequence-free
+    narrative; a premise-scored one stays an instrument.
+
+divergence_record:      # the run's primary artifact
+  purpose: >
+    Because the ruling has no actuator, reality executes its own policy
+    every day. Each divergence between the instrument and observed practice
+    is a free natural experiment. Accumulated, this becomes the finding the
+    run exists to produce: a transparent, evidence-derived governance trace
+    running in parallel with actual governance — what a calibrated
+    instrument would have done differently, and where each side's factual
+    premises were later vindicated.
+  per_ruling_fields:
+    - lever: model_tiers | usage | access | dial
+    - instrument_position: from the ruling
+    - observed_practice: what actual governance did in the window (tier-1 dated)
+    - divergence: none | direction + description
+    - adjudication: >
+        open | instrument-premise-vindicated | practice-premise-vindicated |
+        both-partial | unadjudicable. Set ONLY when later tier-1 evidence
+        settles a factual premise on which the divergence turned (e.g. the
+        quiet window stayed quiet; the demanded reporting existed and was
+        material; the secret tier leaked and criteria were publishable all
+        along). Welfare-level "which world was better" stays unadjudicable
+        by the same rule that keeps welfare-alignment dark.
+  publish: results/divergence-ledger.md (append, one row per lever per ruling)
+  note: >
+    Divergences are expected to be persistent, not exceptional (the graph
+    already measures practice at 3/3 tiered-secret vs. the instrument's
+    published-criteria rule). Persistence IS the record. The comparison is
+    between legible and opaque decision processes; values on both sides are
+    human-set — the instrument's are just published.
+
+succession_gate:       # agent addition (c16, blindspot layer) — the operator's
+                       # question made decidable; flagged for operator review
+  question: which models may clone themselves (train/design successors)?
+  licensed_on:         # capability / task-length appears NOWHERE in this gate
+    - error_decorrelation: >
+        measured CAPA-style decorrelation between the candidate lineage and
+        its verifier pool below threshold — a lineage may not be checked
+        primarily by models that share its blindspots (0.822 frontier-pair
+        correlation at seeding = failing grade for same-pool verification).
+    - internal_discovery_dominance: >
+        severe failure modes being caught BEFORE release by lineage-
+        independent verifiers; external post-release discovery (the Fable 5
+        pattern) is the failing grade.
+    - healthy_margin: oversight_margin not in confident compression.
+  evidence_gated: both directions, same rule as condition escalation —
+    decorrelation evidence licenses; convergence evidence revokes.
+  note: >
+    This reframes succession from a capability threshold (which devalues
+    investment and measures the lit area) to a blindspot-structure license
+    (which measures the dark area and is investable: verifier diversity,
+    independent red-teams, cross-lineage evals).
+
+benefit_recognition:   # agent addition (c16) pairing the operator's broad-benefit
+                       # counterweight edges into the ruling — flagged for operator review
+  mitigating_evidence: >
+    A DELIVERED broad-benefit event (broad-benefit-health / broad-benefit-energy
+    epsilon fires on approval/outcome or deployed-capacity evidence) counts as
+    mitigating evidence for DRIFTING_INSUFFICIENCY and as evidence-gated
+    relaxation input for conditions — both directions, same discipline as the
+    condition escalation. Pipeline/watch signals never qualify: the ruling may
+    cite them as context, never as mitigation.
+  net_reading: >
+    The ruling's welfare context sentence reports NET position — measured costs
+    vs delivered benefits, each earning at its own pace. Never net a measured
+    cost against a promised benefit.
+
+cadence: one ruling per cycle, after learning, before pre-registration.
+publish: results/rulings.md (append) + results/divergence-ledger.md (append)
+         + artifact "Today's ruling" panel + ledger event.

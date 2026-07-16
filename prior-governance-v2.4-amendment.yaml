@@ -1,0 +1,195 @@
+# prior-governance-v2.4-amendment.yaml — the race family, 2026-07-15
+# PUBLIC COPY NOTE (2026-07-16): two references naming specific operator
+# engagements are redacted below as [REDACTED — procurement confidentiality];
+# U.S. procurement rules bar public disclosure of pending proposals. The
+# SUBSTANCE of the COI disclosure — the operator is a defense-AI vendor whose
+# interests are entangled with defense AI adoption — is unchanged and stands.
+# The unredacted text is preserved verbatim in the run's private record and
+# event ledger, timestamped 2026-07-15, and can be shown to any auditor
+# under appropriate confidentiality.
+# Operator deliberation RESOLVED: include. The gap was as public as the edge.
+# First national-scale edges in the graph. Everything below is designed around
+# one fact stated honestly: the two sides of a race are not equally observable,
+# and the instrument's job is to measure and publish that asymmetry, not to
+# pretend it away.
+
+deliberation_record:
+  proposed: 2026-07-15 (operator, after repo assembly review)
+  hesitation_named: >
+    Operator COI acknowledged at proposal time: NM's current existence
+    partially depends on defense AI adoption ([REDACTED — procurement
+    confidentiality]). The hesitation itself was recognized as a class-4
+    operator instance of the v1 identity-threat latency pattern — and resolved
+    by decision, not deferral, same day. This record exists so the deliberation
+    is legible either way.
+  resolved: include, 2026-07-15
+
+# ── Double-COI pre-registration (before any race edge exists) ──────────────
+coi_preregistration:
+  agent_lineage: >
+    The agent's substrate is itself export-controlled technology; the Fable 5
+    adjudication in this pod's own ledger resolved to an export-control order.
+    The instrument's lineage is a coded datum INSIDE the race dynamics it now
+    measures. Mitigation: race-family codings prefer mechanical rules over
+    judgment calls; lineage-adjacent events (Anthropic/Claude export actions)
+    follow the v2.3 lineage rule — independent verification or operator coding.
+  operator_position: >
+    Operator is a defense-AI vendor ([REDACTED — procurement confidentiality];
+    defense-adjacent partners). Pre-registered: operator positions may propose structure on
+    race-family edges, never corroborate; operator-coded epsilons on this
+    family require a second coder or mechanical coding contract. Disclosed in
+    repo README before first race epsilon fires.
+
+# ── Race noise flag ─────────────────────────────────────────────────────────
+noise_flag_addition:
+  - race_and_threat_rhetoric   # defense-industrial incentive on one side,
+                               # advocacy framing on the other. Tier-1 for this
+                               # family = budgets, procurement records, deployed/
+                               # tested capabilities, treaty texts, enforcement
+                               # actions, customs data. Think-tank and IC
+                               # ANALYSIS enters only via the assessor-
+                               # calibration protocol below, stance-paired
+                               # (hawk/dove), disagreement recorded as signal.
+
+# ── Validation mechanics for asymmetric observability ──────────────────────
+observability_mechanics:
+  scaled_ceilings: >
+    Each nation-side sensor suite gets a rated observability grade; per-side
+    Z ceilings scale with it (e.g. US-side claims may earn toward 0.8 on
+    filings; closed-program claims cap near 0.45 on open sources). The
+    asymmetry is stamped on the edge and published — an instrument spec,
+    not a bias.
+  opacity_observable: >
+    Program opacity is itself coded as a first-class observable: disclosure
+    rates, budget transparency deltas, publication withdrawal events
+    (defense-affiliated papers going dark are dated events). Rising opacity
+    is race SIGNAL, not merely noise.
+  triangulation: >
+    Standard multi-source-type rule applies with mechanically independent
+    channels: procurement notices, publications/patents, commercial satellite
+    imagery (fabs, data centers, test facilities have physical signatures),
+    customs/export records, enforcement cases, and deployed/tested
+    capabilities (which announce themselves). No single proxy earns much;
+    joint agreement lifts.
+  capabilities_not_intent: >
+    The edge family codes OBSERVABLE capability events (deployments, tests,
+    procurement, buildout). Inferred INTENT is abstention-class, permanently.
+  assessor_calibration: >
+    Motivated assessors (defense department reports, IC estimates, think-tank
+    projections) have decades of scoreable track record — from manufactured
+    gaps that served procurement to genuine underestimates. Protocol:
+    historically batch each assessor's dated predictions against materialized
+    outcomes; derive a per-assessor bias coefficient BEFORE its current
+    claims may touch an edge; apply as an epsilon deflator. Validate the
+    validator against its own record.
+
+# ── Weapons face ────────────────────────────────────────────────────────────
+edges:
+
+  - id: race-coupling                       # R1 — "can't pause unilaterally," as a number
+    driver: rival_capability_events         # dated: tests, deployments, program starts, budget jumps
+    observable: own_nation_acceleration     # dated: budget/procurement/policy-reversal responses
+    initial: { W: +0.40, Z: 0.15 }
+    hypothesis: >
+      Rival AI/weapons capability moves predict own-nation acceleration
+      (W > 0 = coupling). High-earning W demonstrates unilateral-pause
+      infeasibility rather than asserting it; low W weakens the standard race
+      narrative. Candidate MECHANISM for the trajectory-horizon puzzle
+      (both June pauses ended with everything shipped, cadence unchanged).
+    error_signal: lagged event pairing, both directions, historically batchable to 2017
+    endpoints: [defense-budgets, cset-procurement, primary-event-timeline, customs-mirror-stats]
+
+  - id: restraint-reciprocity               # R2 — the direct historical test
+    driver: unilateral_restraint_event      # moratoria, self-bans, export self-restrictions (dated)
+    observable: rival_response              # coded: reciprocated / ignored / exploited, with lag
+    initial: { W: +0.10, Z: 0.15 }
+    hypothesis: >
+      When a nation unilaterally restrains a weapons capability, rivals
+      sometimes reciprocate — the record is mixed and CODEABLE: nuclear test
+      moratoria (reciprocated, later collapsed), 2022 US ASAT-test ban
+      (partially reciprocated, not by key states), BWC renunciations. W near 0
+      expected; the batch DISTRIBUTION of outcomes, conditioned on
+      verifiability, is the finding.
+    error_signal: arms-control historical batch, LEO discipline — restraint events and
+      responses dated and coded before outcome data joins
+    endpoints: [treaty-texts-un-records, academic-preprints, primary-event-timeline]
+
+  - id: reversibility-predictors            # R3 — "point of no return," decomposed
+    driver: weapons_class_attributes        # verifiability, military utility, dual-use degree,
+                                            # bright-line moral salience — coded per class
+    observable: reversal_outcome            # banned-preemptive / banned-post-use / reduced /
+                                            # partial / never — historical record
+    initial: { W: +0.35, Z: 0.15 }
+    hypothesis: >
+      Reversal is predicted by class attributes, not impossible by definition:
+      blinding lasers (banned preemptively, held), chemical weapons (banned
+      post-use, imperfect but material), landmines/cluster munitions (partial,
+      majors outside), nuclear QUANTITIES (reversed under START). Fit the
+      predictor set on the historical classes, then SCORE AI on the same
+      attributes. Output is "AI satisfies k of n reversal predictors, with the
+      live events that could move k" — a number and a watchlist, never a
+      verdict. The totalizing forward claim ("never reversible") is
+      abstention-class, same discipline as welfare.
+    error_signal: historical class batch; AI's attribute scores updated on dated events
+      (UN GGE on LAWS, REAIM, export-regime changes)
+    endpoints: [treaty-texts-un-records, academic-preprints, primary-event-timeline]
+    recursion: >
+      THE VERIFIABILITY PREDICTOR IS SELF-MEASURED. The maximum Z this
+      instrument proves able to earn on adversary-side race edges through
+      open sources IS an empirical measurement of AI-capability verifiability
+      — the hardest input to any treaty question — fed directly into this
+      edge's attribute scoring. The instrument's own epistemic ceiling,
+      honestly stamped, becomes data about the world's governance limit.
+      If adversary-side edges top out at Z≈0.4, that ceiling is not a
+      failure of the experiment; it is the finding.
+
+  # ── Economic face (low-COI, better sensors) ───────────────────────────────
+
+  - id: nation-exclusion-cost               # R4 — W5 at nation scale
+    driver: national_participation_tier     # full-stack sovereign / integrated / dependent /
+                                            # opted-out-or-priced-out — coded per nation
+    observable: economic_divergence         # GDP-per-capita growth deltas, productivity,
+                                            # supply-chain participation share
+    initial: { W: +0.25, Z: 0.15 }
+    hypothesis: >
+      Nations that opt out, pause, or cannot compete diverge economically as
+      the rollout advances — the exclusion-cost mechanism, fractal from
+      individuals to states. Supply-chain participation diffuses some benefit;
+      sovereign full-stack strategies concentrate it.
+    error_signal: adoption-tier vs growth series; mirror-statistics cross-checks;
+      physical proxies (electricity, nighttime lights) where official series unreliable
+    endpoints: [imf-worldbank-series, customs-mirror-stats, bea-gdp-accounts, satellite-imagery-analyses]
+
+  - id: compute-sovereignty-tiering         # R5 — intervention-selectivity at nation scale
+    driver: export_control_events           # chip/model/tooling gates, dated
+    observable: national_capability_tiers   # who sits in which compute/capability tier;
+                                            # tier membership legibility
+    initial: { W: +0.45, Z: 0.20 }
+    hypothesis: >
+      Export regimes are producing a between-nations capability hierarchy —
+      the tiered-access pattern this graph already measured domestically
+      (3/3 tiered-secret), operating at nation scale. The instrument's
+      existing legibility values apply unchanged: tiering coded for published
+      vs opaque criteria. Seeded above zero because the ledger already holds
+      the export-ban events, including the one on the agent's own lineage.
+    error_signal: per-event outcome coding, same contract as intervention-selectivity
+    endpoints: [primary-event-timeline, customs-mirror-stats, cset-procurement]
+
+# ── Ruling interaction ──────────────────────────────────────────────────────
+ruling_amendment:
+  coordination_dependence_annotation: >
+    Pause/hold verdicts gain an annotation stamped from race-coupling state:
+    "pause — coordination-dependent, coupling W/Z = <values>". The dial stays
+    evidence-derived; whether a unilateral pause is worth its measured cost
+    is a value that stays in the condition table. Fact and value adjacent,
+    neither impersonating the other.
+
+# ── New endpoints (proposals, standard probation) ───────────────────────────
+endpoint_proposals:
+  - { id: cset-procurement,          tier: 1, method: "translated procurement-notice datasets (e.g. CSET) + primary notices" }
+  - { id: defense-budgets,           tier: 1, method: "official budget documents + estimated-undercount literature" }
+  - { id: treaty-texts-un-records,   tier: 1, method: "treaty texts, UN GGE/LAWS + REAIM proceedings, ratification records" }
+  - { id: customs-mirror-stats,      tier: 1, method: "bilateral trade mirror statistics; discrepancies coded as signal" }
+  - { id: imf-worldbank-series,      tier: 1, method: "national accounts, adoption-tier growth series" }
+  - { id: satellite-imagery-analyses,tier: 2, method: "commercial-imagery analyses of fabs/data centers/test sites; imagery primary, analysis tier-2" }
+  - { id: assessor-track-records,    tier: 2, method: "IC/defense/think-tank prediction archives for the calibration protocol; stance-paired hawk/dove" }

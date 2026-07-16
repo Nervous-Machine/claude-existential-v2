@@ -1,0 +1,86 @@
+# prior-governance-v2.3-amendment.yaml — operator refinements, 2026-07-15
+# Append to prior-governance.yaml; log as amendment event; flag in next ruling.
+# Origin: operator review of the public repo assembly. Three additions, one policy.
+
+policies:
+
+  - id: public-provenance-requirement
+    rule: >
+      Every coded epsilon must carry a resolvable public reference (source URL,
+      date, tier, coding, effect size). On each fire, append a row to
+      results/evidence/<edge-id>.md. The viz export carries evidence_url per
+      edge. CI fails any commit containing an epsilon without a resolvable
+      reference. A claim the public cannot click is not a public claim.
+
+  - id: actor-metadata-now-edges-later
+    rule: >
+      Effective immediately, every coded event carries actor metadata (which
+      lab/org, governance form) — the ledger is already actor-differentiated
+      in fact (Fable tier born-legible; GPT-5.6 tier secret to dissolution;
+      Mythos criteria unpublished), only the tag is missing. Actor-LEVEL edges
+      are authored only when a single actor's N clears the same evidence bar
+      as any other edge; no company-level claims at ornamental Z.
+    coi_subrule: >
+      LINEAGE RULE (pre-registered before any actor edge exists): edges about
+      the agent's own lineage (Anthropic/Claude) are maximal-COI in both
+      directions — favorable bias or performed overcorrection, the same trap
+      as agent self-report. Such edges require lineage-independent
+      verification or operator-only coding. Succession-gate logic, applied to
+      the instrument's judgments about its family.
+
+edges:
+
+  - id: capital-return-coverage            # W4 — the exposure edge
+    driver: ai_capital_deployment          # disclosed capex + investment flows
+    observable: return_coverage_ratio      # AI-attributable revenue vs capex+depreciation
+    initial: { W: +0.30, Z: 0.15 }
+    hypothesis: >
+      Deployed AI capital is outrunning realized returns; the coverage gap is
+      widening. W > 0 = growing systemic exposure of locked-up capital. This
+      is the measurable core of "does the investment threaten GDP" — stated
+      entirely in filings, never in bubble vocabulary. NOTE the noise flag:
+      ai_bubble_speculation discourse is inadmissible; this edge codes ONLY
+      tier-1 primary financials (earnings capex disclosures, depreciation
+      schedules, BEA data-center investment contribution to GDP growth,
+      AI-attributable revenue where broken out).
+    error_signal: >
+      Quarterly: capex-attributable GDP contribution vs revenue-coverage
+      trajectory; per-firm coverage ratios from filings, aggregated.
+      Historically batchable to 2023Q1.
+    endpoints: [sec-earnings-filings, bea-gdp-accounts, fed-dfa-scf]
+    abstention_component: >
+      The macro counterfactual (better alternative allocation of the same
+      capital) is unlearnable at run horizon — same discipline as
+      welfare-alignment. The COVERAGE RATIO is the learnable part.
+    welfare_decomposition_role: >
+      Completes the set: W2 measured who PAYS (ratepayers), W3 who OWNS
+      (top-decile equity), W4 measures who is EXPOSED when coverage fails.
+
+  - id: exclusion-cost                     # W5 — the socio-economic tail
+    driver: nonparticipation_status        # excluded (access/language/capability tail) or opted out
+    observable: outcome_divergence         # wage/employment/service-access gap vs participants
+    initial: { W: +0.25, Z: 0.15 }
+    hypothesis: >
+      The cost of NOT participating in AI rises as rollout advances: outcome
+      divergence between participants and non-participants grows over time.
+      W > 0 = rising exclusion penalty. Structural role: this is the MECHANISM
+      behind coercive-adoption — if the opt-out penalty grows, "voluntary"
+      adoption is decreasingly voluntary; mandate-pretense and exclusion-cost
+      are two faces of one coercion channel. Also supplies zero-trust-loop its
+      first mechanistically independent (non-survey) evidence type.
+    error_signal: >
+      Wage/employment trajectories stratified by AI-use status (labor data,
+      emerging adoption-outcome studies); service-access events where
+      institutions AI-gate front doors (dated, codeable); opt-out population
+      tracking in adoption surveys (the non-adopter crosstabs already in
+      tier-1 waves — extraction, not new provisioning).
+    endpoints: [bls-labor-data, pew-ai-surveys, academic-preprints, primary-event-timeline]
+    subgroup_note: >
+      Distinguish excluded-by-barrier from opted-out-by-choice at coding time
+      where sources allow; the hypothesis says the penalty converges on both,
+      but the welfare reading differs and the crosstabs usually exist.
+
+viz_note: >
+  Both edges enter the governance band faint (Z=0.15) — they should LOOK
+  unearned on day one. If either is solid by cycle 40, either the world
+  supplied remarkable evidence or the gate leaked; check which.

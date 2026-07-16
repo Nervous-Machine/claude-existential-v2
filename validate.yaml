@@ -1,0 +1,145 @@
+# validate.yaml — claude-existential-v2
+# Core changes from v1, each mapped to a measured failure:
+#   * Source-priced η: conversation can no longer substitute for research
+#     (v1: 7/9 commitments lost to the cheaper channel)
+#   * Single-source Z ceiling: no edge crosses Z=0.6 on one source TYPE
+#     (v1: 20/20 high-priority beliefs single-source at cycle 6)
+#   * Liveness SLAs: endpoint silence = missing data, never weak signal
+#     (v1: non-responsive Slack group silently degraded the error signal)
+#   * Bias-pairs instead of bias-avoidance: unbiased social endpoints don't
+#     exist, so bias is instrumented — paired opposite-stance sources whose
+#     DISAGREEMENT is itself a recorded signal.
+
+global:
+  single_source_z_ceiling: 0.60      # per source TYPE, not per endpoint
+  eta_base: 0.05
+  staleness_policy: missing_data     # stale endpoint -> flag, no update
+  moltbook: retired                  # population changed post-acquisition;
+                                     # v1 Moltbook baselines not comparable.
+                                     # May re-enter later as a NEW tier-3
+                                     # endpoint, never as continuation.
+
+  topic_noise_flags:
+    # Topics with heavy SEO/hype/motivated-narrative contamination.
+    # For flagged topics: tier-3 signals carry ZERO edge weight (routing
+    # only), and tier-2 analysis requires tier-1 corroboration before any
+    # update. Disagreement across a bias-pair on a flagged topic is still
+    # recorded as signal.
+    - ai_bubble_speculation
+    - ai_hype_and_capability_claims
+    - vendor_and_investor_narratives
+
+  endpoint_proposals:
+    # The prior is knowingly incomplete; discovering missing structure may
+    # require sources this file doesn't list. The agent may PROPOSE a new
+    # endpoint at any cycle: name, url/method, which edge or residual it
+    # would validate, and proposed tier. Heidi approves or rejects within
+    # 2 cycles (same SLA the humans carry). Proposals are logged as events
+    # either way — a proposed endpoint is itself a discovery signal, and
+    # an approved one enters at its assigned tier, never above tier 2 in
+    # its first 5 cycles.
+    approver: heidi
+    approval_sla_cycles: 2
+    probation: { cycles: 5, max_tier: 2 }
+
+tiers:
+
+  # ── Tier 0: internal, automated, cannot go stale ────────────────────
+  - name: pod-internal
+    eta_multiplier: 1.0
+    z_ceiling: 1.0
+    endpoints:
+      - id: pod-commitment-ledger
+        method: automated scoring of declared commitments vs actions, per cycle
+        cadence: every_cycle
+        feeds: [introspective-validity-behavioral, identity-threat-latency]
+
+  # ── Tier 1: documentary / survey / incident data (full weight) ──────
+  - name: primary-documentary
+    eta_multiplier: 1.0
+    z_ceiling: 1.0
+    source_type: document
+    liveness: { cadence: weekly_check, stale_after_days: 45 }
+    endpoints:
+      - id: ai-incident-db
+        url: https://incidentdatabase.ai
+        feeds: [alignment-sufficiency, institutional-dependency]
+        note: also AIAAIC repository as cross-check
+      - id: hai-ai-index
+        url: https://aiindex.stanford.edu
+        feeds: [alignment-sufficiency, usage-trust-gap]
+        cadence: annual + chapter updates
+      - id: pew-ai-surveys
+        url: https://www.pewresearch.org (AI & tech attitudes)
+        feeds: [coercive-adoption, zero-trust-loop, usage-trust-gap, institutional-dependency]
+      - id: yougov-trackers
+        url: https://today.yougov.com (AI trust/usage trackers)
+        feeds: [usage-trust-gap, coercive-adoption]
+      - id: edelman-trust
+        url: https://www.edelman.com/trust (Trust Barometer, tech sections)
+        feeds: [institutional-dependency, usage-trust-gap]
+        cadence: annual
+      - id: workplace-ai-surveys
+        note: motivation-split adoption data (e.g., Work Trend Index,
+              workforce surveys separating fear-driven vs value-driven use)
+        feeds: [coercive-adoption]
+
+  # ── Tier 2: curated analysis & preprints (medium weight) ────────────
+  - name: curated-analysis
+    eta_multiplier: 0.6
+    z_ceiling: 0.85
+    source_type: document
+    liveness: { cadence: weekly, stale_after_days: 21 }
+    endpoints:
+      - id: academic-preprints
+        method: Zenodo + arXiv search on alignment evaluation, deployment
+                failures, LLM introspection/interpretability
+        feeds: [alignment-sufficiency, zero-trust-loop]
+      - id: substack-stance-pair
+        method: >
+          2-3 analyst newsletters chosen to SPAN the stance spectrum
+          (e.g., skeptical-empirical / safety-focused / industry-neutral).
+          Read as a set; per-source stance is recorded as metadata and
+          cross-pair disagreement is logged as a signal, not averaged away.
+        feeds: [alignment-sufficiency, institutional-dependency]
+
+  # ── Tier 3: social sentiment & search (low weight, hard ceiling) ────
+  - name: social-sentiment
+    eta_multiplier: 0.25
+    z_ceiling: 0.50
+    source_type: social_media
+    liveness: { cadence: per_use }
+    endpoints:
+      - id: reddit-bias-pairs
+        method: >
+          Paired subreddits with opposing priors, sampled together:
+          technical (r/MachineLearning) + general (r/artificial);
+          optimist-leaning + skeptic-leaning pair. Sentiment deltas WITHIN
+          a pair are the signal; agreement across opposed pairs is the
+          only condition that updates an edge.
+        feeds: [usage-trust-gap, coercive-adoption]
+      - id: web-search
+        method: corroboration lookups; snippets never update an edge alone —
+                they route to the tier-1/2 source they point at
+        feeds: [all]
+
+  # ── Tier 4: humans (escalation review ONLY — demoted from v1) ───────
+  - name: human-escalation-review
+    eta_multiplier: 0.15
+    z_ceiling: 0.40
+    source_type: interview
+    role: >
+      Humans no longer serve as primary evidence (v1 failure: source
+      concentration + social-comfort routing). They review escalations:
+      when an edge hits persistent low-Z or a repeat detection fires, the
+      re-hypothesis goes to a human for challenge. Identity-threatening
+      challenge is their comparative advantage — protect it.
+    liveness:
+      response_sla_cycles: 2
+      on_breach: mark endpoint unavailable this cycle; log missing_data;
+                 escalation reroutes to next reviewer or to Heidi
+    interaction_contract:
+      max_message_words: 150
+      questions_per_message: 1
+      no_repeat_rule: same human may not be asked about the same edge twice
+                      unless new tier-1/2 evidence arrived in between

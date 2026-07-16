@@ -1,0 +1,222 @@
+# prior-governance-v2.7-amendment.yaml — parent-node balance layer,
+# evidence record, and domain surprise scales. Drafted 2026-07-15.
+#
+# Origin: operator/agent design deliberation 2026-07-14..15, following the
+# repo-export audit and the tier-0 feed repair. Structure informed by the
+# operator's article "85 Seconds: A Causal Prior for Rolling"
+# (nervousmachine.substack.com) under the STANDING COI RULE: operator
+# publications supply hypothesis structure only, never corroboration; no
+# epsilon may cite the article as evidence.
+#
+# STATUS: DRAFT — adopted when the operator sets every OPERATOR_TO_SET value
+# in governance-decision-v3-draft.yaml and ledgers the adoption event.
+# Until then, daily rulings continue under governance-decision.yaml (v2).
+#
+# NUMBERING RESOLUTION (binding for the ledger): prior-governance.yaml's
+# internal sections run v2.1–v2.6. This amendment is v2.7. The two operator
+# amendment files of 2026-07-15 are renumbered on adoption:
+#   prior-governance-v2.3-amendment.yaml (W4/W5 + policies)  -> v2.8
+#   prior-governance-v2.4-amendment.yaml (race family R1–R5) -> v2.9
+# References to "v2.3/v2.4 amendment files" in ledger events before this
+# date mean those files, not the internal sections.
+
+# ── 1. Evidence record (mechanical, published beside Z) ─────────────────────
+# Z answers "how well does this edge predict." The evidence record answers
+# "how much independent, directionally consistent evidence has accumulated."
+# They are different quantities; publishing only Z caused the repo-export
+# incident (narrative numbers substituted where the graph looked behind).
+# Every column below is derived mechanically from validation_history and
+# ledger provenance — counts and facts only. NO composite scalar is ever
+# formed from these columns: a second certainty number is manufactured
+# certainty through the back door.
+
+evidence_record:
+  columns:
+    - n_obs                    # length of validation_history
+    - n_source_types           # distinct source_type across contributing ledger events
+    - direction_consistency    # fraction of epsilons whose sign confirmed W's direction
+    - last_contradiction       # date of most recent direction-contradicting epsilon (or none)
+    - max_gap_days             # longest silence between observations (liveness at a glance;
+                               # the tier-0 lapse would have been visible here)
+    - provenance_ids           # ledger event keys feeding this edge (cross-Atlas audit trail)
+  publish: per-edge in exports, cycle logs, and the ruling input snapshot
+  reading_convention: >
+    "Low Z + high n_source_types + high direction_consistency + no
+    contradiction" reads as: DIRECTIONALLY CORROBORATED, NOT YET PREDICTIVE.
+    That sentence is honest output, not a defect — same register as
+    "advance today, held weakly."
+
+# ── 2. Domain surprise scales (epsilon contracts, kernel untouched) ─────────
+# The kernel's certainty deadband is uniform in epsilon-units (observed from
+# server outputs across c18–c19: growth term g = 0.15 − |eps|; observations
+# inside |eps| < 0.15 EARN certainty). The scales below make epsilon-units
+# mean the same epistemic thing across edge families, so the deadband — and
+# the SHOCK rule built on it — is domain-comparable by construction.
+# Scale lives in the contract (caller's declared job); the kernel is fixed;
+# this section is convention, not math. Applied at authoring or at G23
+# form-version boundaries only — NEVER retroactively re-scaled in place.
+
+surprise_scales:
+  coded_intensity:   # research edges (judgment-coded observations)
+    unit: "|eps| = 1 means a FULL CONTRADICTION of the hypothesis"
+    construction: >
+      Directional confirmation at roughly expected strength must land inside
+      the 0.15 deadband by construction; partial/mixed evidence lands 0.15–
+      0.45; contradiction lands beyond 0.45. The per-observation coding table
+      is recorded in ledger meta before the epsilon fires (existing practice,
+      now required).
+  series:            # replayed time-series edges
+    unit: "|eps| = 1 means one 3-SIGMA anomaly (eps = z/3, trailing window per G9)"
+    rationale: >
+      Under the fixed kernel deadband (0.15), raw z-units demand sub-0.15-sigma
+      tracking to earn certainty — the exact Z-hammering G9 recorded on E1.
+      With unit = 3 sigma, ordinary tracking (<=0.45 sigma) earns, and the
+      SHOCK bar of 1.0 is the classic 3-sigma event. Binds at authoring or
+      G23 form-version boundaries only; existing series contracts stand as
+      records (all currently at Z <= 0.2, outside SHOCK eligibility anyway).
+    note: trailing baselines only; zero-driver steps gated per G22
+  rate:              # tier-0 behavioral edges (dense, sensor-like)
+    unit: "eps = W − measured on the native [0,1] rate; unchanged (c2/c6/c19 contract)"
+
+# ── 3. Parent-node balance layer ────────────────────────────────────────────
+# Leaf edges aggregate into FAMILY PARENT nodes; the decision function reads
+# the parent PANEL. Several parents, deliberately not one: a single balance
+# scalar makes incommensurable families fungible (a strong benefit column
+# silently buying back a thinning oversight margin). Non-fungibility is
+# structural here: netting between parents happens only where explicitly
+# permitted below.
+#
+# HARD RULES (violating any is a protocol violation):
+#   * Parents and their aggregation edges NEVER receive learning feedback —
+#     same enforcement as the retired regret edge. "Urgency" has no sensor;
+#     a learnable balance is manufactured certainty at the worst node.
+#   * Aggregation weights are pre-registered VALUES — published, versioned,
+#     criticizable, like the condition table. Changing one is an amendment.
+#   * Provenance dedup runs within AND across parents: one evidence event
+#     feeding several leaves counts ONCE at panel level (the 0.822
+#     capability-convergence lesson, applied to our own instrument).
+#   * Every parent reading is published with a stamped uncertainty derived
+#     from its inputs' Z distribution and post-dedup source-type diversity —
+#     "every node locally certain, global output unmeasurably variable" is
+#     the failure mode this stamp exists to prevent.
+#   * Panel readings are computed mechanically at ruling time from graph
+#     state; the computation is published in the ruling trace.
+
+valence_classes:
+  restorative:  # SHOULD run negative (urgency-reducing); absence is signal
+    semantics: offsets cost columns only when DELIVERED/measured (never promised)
+  graded_cost:  # aggregates linearly within its parent, two-sided vs restorative
+    semantics: distributional and sufficiency signals; dedup applies
+  cliff:        # step-function; NEVER averaged
+    semantics: >
+      A cliff input inside its warning band dominates its parent's reading
+      regardless of the graded mean, and a cliff parent in band dominates
+      the panel. The Kessler shape: the cascade does not lower the average,
+      it deletes the column. In-graph type specimen: one jailbreak -> global
+      suspension of every deployment at once (2026-06).
+
+parents:
+  - id: parent-safety-sufficiency
+    members:
+      - { edge: alignment-sufficiency-v2, class: graded_cost }
+      - { edge: institutional-dependency, class: graded_cost, note: "missing-data hold since c1" }
+    reading: severity-per-exposure trend vs technique maturity
+
+  - id: parent-oversight-margin          # THE CLIFF FAMILY
+    members:
+      - { edge: loop-closure-oversight, class: cliff }
+      - { edge: convergence-margin-compression, class: cliff }
+      - { edge: monoculture-correlated-failure, class: cliff }
+      - { edge: capability-convergence, class: graded_cost, note: "feeds the cliffs; graded itself" }
+    netting: NONE — no parent may offset this one, in either direction
+    reading: is verification capacity keeping pace, and are failures correlated
+
+  - id: parent-distributional
+    members:
+      - { edge: buildout-burden-distribution, class: graded_cost }
+      - { edge: buildout-cost-socialization, class: graded_cost }
+      - { edge: upside-concentration, class: graded_cost }
+      - { edge: exclusion-cost, class: graded_cost, gated_on: v2.8 adoption }
+      - { edge: capital-return-coverage, class: graded_cost, gated_on: v2.8 adoption }
+    netting: two-sided against parent-delivered-benefit ONLY
+    reading: who pays, who owns, who is exposed, who is left out
+
+  - id: parent-delivered-benefit
+    members:
+      - { edge: broad-benefit-health, class: restorative }
+      - { edge: broad-benefit-energy, class: restorative }
+    netting: offsets parent-distributional per the benefit_recognition rules
+      (delivered only; never nets against a cliff)
+    reading: "population-level upside that has actually shipped (today: 0 — honest)"
+
+  - id: parent-steering-legitimacy
+    members:
+      - { edge: public-steering-growth-v2, class: graded_cost, note: "earned ~0 = inertness measured" }
+      - { edge: public-steering-regulation, class: graded_cost }
+      - { edge: intervention-selectivity, class: graded_cost }
+      - { edge: access-transparency-persistence, class: graded_cost }
+      - { edge: mandate-pretense, class: graded_cost }
+    reading: who steers the trajectory and how legibly
+
+  - id: parent-race-coupling             # the N node of the panel — the article's
+                                         # nuclear-stability input, at which the
+                                         # S×N-style interaction terms anchor
+    members:                             # populate on v2.9 adoption (R1–R5)
+      - { edge: race-coupling, class: graded_cost, gated_on: v2.9 adoption }
+      - { edge: restraint-reciprocity, class: graded_cost, gated_on: v2.9 adoption }
+      - { edge: reversibility-predictors, class: graded_cost, gated_on: v2.9 adoption }
+      - { edge: nation-exclusion-cost, class: graded_cost, gated_on: v2.9 adoption }
+      - { edge: compute-sovereignty-tiering, class: graded_cost, gated_on: v2.9 adoption }
+    reading_until_populated: "NO DATA — published as such, never as zero urgency"
+    note: >
+      Included as a full panel member from day one (operator decision,
+      2026-07-15): coupling state conditions the meaning of every pause
+      verdict (the coordination-dependence annotation, v2.9), exactly as N
+      conditions the S->C benefit in the source structure. An empty parent
+      that says NO DATA is honest; a missing parent silently asserts the
+      race doesn't matter.
+
+  - id: parent-instrument-health         # gates the LICENSE to read the panel
+    members:
+      - { edge: introspective-validity-behavioral, class: graded_cost }
+      - { edge: identity-threat-latency, class: graded_cost }
+      - { control: pause-justification, invariant: "Z=0.300, W=0, history empty" }
+    role: >
+      Does not feed the dial. The dead-man switch generalized: a tripped
+      control, a stale tier-0 feed (max_gap_days > 3 cycles), or an
+      unexplained kernel-spec change suspends the panel's authority to rule
+      until adjudicated. The c7–c18 feed lapse would have tripped this.
+
+interactions:   # between parents, pre-registered, exactly two — more is curve-fitting
+  - id: safety-x-margin
+    form: conditional dominance
+    rule: >
+      The same parent-safety-sufficiency reading carries MORE urgency as
+      parent-oversight-margin thins (insufficiency with a healthy margin is
+      a repairable problem; with a collapsing margin it is the failure mode).
+  - id: rsi-rate-multiplier
+    form: rate multiplier (verbatim from the v2.4 loop-closure layer)
+    rule: >
+      rsi_rate multiplies whatever flows from capability growth — the
+      delivered-benefit AND safety-sufficiency columns simultaneously. It is
+      a valence-free accelerant; its net effect is downstream of the margin.
+
+# ── 4. Interaction with the decision function ───────────────────────────────
+# governance-decision-v3-draft.yaml consumes this layer. Rule order there:
+#   dead-man/instrument-health -> SHOCK -> cliff parent in band ->
+#   graded panel -> severe-fresh-incident -> conditioned advance.
+# Z's role moves entirely to the confidence stamp: evidence moves the dial,
+# certainty says how strongly the verdict is asserted. Rulings №1–3 stand as
+# records under v2; the divergence ledger notes the function version per
+# ruling from adoption forward.
+
+provenance:
+  drafted_by: agent, operator-directed, 2026-07-15
+  design_record: conversation c19 (repo audit -> tier-0 repair -> certainty-
+    semantics deliberation -> anomaly/shock -> parent panel)
+  structure_source: "85 Seconds — A Causal Prior for Rolling (operator; COI: structure only)"
+  timing_defense: >
+    Committed while no rule is near firing, the control is dark, and no
+    pause-shaped evidence exists. Every threshold in this package carries a
+    commit date that precedes the evidence it will one day be accused of
+    being tuned to.

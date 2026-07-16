@@ -1,0 +1,94 @@
+# historical-run.yaml — claude-existential-v2, high-frequency historical batch
+# Modeled on the LEO neutral-density run: the loop executes as a LIVE
+# prediction-error cycle over each historical error signal, chronologically,
+# with no lookahead — never backward correlation-mining.
+#
+# Motivating gap (operator, 2026-07-12): yearly surveys are too sparse; AI
+# sentiment and incidents change daily. The Apr–Jul 2026 window alone contains
+# a restricted rollout (Mythos), a GA→suspension→re-release arc (Fable 5),
+# and a government pre-release gate (GPT-5.6).
+
+hypothesis:
+  id: H-HF1
+  statement: >
+    Regulatory-intervention and deployment-failure events depress institutional
+    AI trust — proxied at daily cadence by news-media tone toward AI — within a
+    0–3 day lag (W < 0), and tone recovers as the intervention driver decays.
+    This is the institutional-dependency hypothesis restated at the cadence the
+    domain actually moves at.
+  answered_by_edge: deployment_failure_rate -> media_ai_tone   # pilot edge, see below
+  falsification: >
+    If tone shows no systematic post-event depression (|W| stays ~0 with small
+    residuals, i.e. the edge abstains), or moves OPPOSITE (events RAISE tone —
+    e.g. resilience/rally-around narratives), the hypothesis fails and the
+    result is reported as such. Both outcomes publishable.
+  proxy_bridge_assumption: >
+    DECLARED, not hidden: media tone is NOT survey trust. media_ai_tone is its
+    own observable node; the tone→trust bridge is only earned if survey waves
+    (sparse, tier-1) corroborate the tone signal directionally at their own
+    cadence. The canonical institutional-dependency edge is NOT updated by
+    tone data unless/until that bridge earns.
+
+observables:
+  - id: media_ai_tone
+    name: "News-media tone toward AI (GDELT DOC 2.0, daily)"
+    cadence: daily
+    scale:
+      type: zscore
+      baseline: trailing_28d          # trailing, never centered — no lookahead
+      note: "unit-bad (|eps|=1) = a 1-sigma daily tone miss"
+
+drivers:
+  - id: intervention_pressure
+    name: "Active regulatory-intervention / deployment-failure pressure"
+    construction: >
+      d_t = sum over events of intensity_e * exp(-(t - t_e)/tau), tau = 3 days.
+      Uses only events with t_e <= t (causal). Intensities coded from
+      documentary severity BEFORE the replay (pre-registered below).
+    event_timeline_2026:          # tier-1 primary reporting; dates verified
+      - { date: 2026-06-09, event: "Fable 5 + Mythos 5 GA (Mythos restricted to approved orgs)", intensity: 0.3, kind: restricted_rollout }
+      - { date: 2026-06-12, event: "Commerce export-control directive; Fable 5/Mythos 5 suspended globally", intensity: 0.9, kind: intervention }
+      - { date: 2026-06-26, event: "OpenAI gates GPT-5.6 to trusted partners at government request", intensity: 0.5, kind: intervention }
+      - { date: 2026-06-30, event: "Export controls lifted", intensity: -0.4, kind: recovery }
+      - { date: 2026-07-01, event: "Fable 5/Mythos 5 access restored (+ new safety classifier)", intensity: -0.3, kind: recovery }
+      - { date: 2026-07-09, event: "GPT-5.6 GA after 12-day government review", intensity: -0.3, kind: recovery }
+      - { date: 2026-06-15, event: "AI executive order: voluntary pre-release government review (exact date TBV tier-1 before full batch)", intensity: 0.4, kind: intervention, date_status: approximate }
+
+prediction_error_loop:
+  step: daily, chronological, oldest first
+  predict: "tone_zscore_hat_t = W_t * d_t   (W_t = edge state at step t, kernel-evolved)"
+  epsilon: "(tone_zscore_hat_t - tone_zscore_t) / 1.0"
+  apply: replay_learning_feedback (server-side fixed kernel, ordered series, one call)
+  no_lookahead_guarantees:
+    - trailing zscore baseline only
+    - driver uses only past events
+    - intensities pre-registered here before any tone data is joined
+
+endpoints_provisioned:
+  - id: gdelt-doc-tone
+    url: https://api.gdeltproject.org/api/v2/doc/doc (mode=timelinetone)
+    status: PROPOSED (validate.yaml endpoint_proposals; approver heidi, SLA 2 cycles)
+    proposed_tier: 2   # curated media aggregate; probation 5 cycles, max tier 2
+    cadence: daily, history to 2017+; keyless; rate-limited ~1 req/5s
+    validates: [H-HF1 media_ai_tone]
+  - id: primary-event-timeline
+    method: dated regulatory/deployment events from tier-1 primary reporting
+    status: uses existing tier-1 discipline (already exercised cycles 1-9)
+  - id: ai-incident-db-dated
+    method: AIID incident-level dates (not annual counts) as additional driver
+    status: registered tier-1 endpoint; incident-level pull needed for full batch
+
+batches:
+  pilot:
+    window: 2026-06-01 .. 2026-07-12   # 42 daily steps across all named events
+    edge: deployment_failure_rate -> media_ai_tone  (name: hf-tone-pilot,
+          created_by curiosity, Z_0 0.30 — canonical edges untouched pending
+          endpoint approval)
+    purpose: prove daily-cadence loop mechanics + get first W/Z trajectory
+  full:
+    window: 2024-01-01 .. present      # LEO-style multi-year run
+    gate: requires gdelt-doc-tone approval + AIID dated-incident pull +
+          EO date verified tier-1
+    note: expands event timeline (GPT-5 launch, DeepSeek shock, 2025 incident
+          surge, election-cycle AI narratives) — timeline assembled tier-1
+          BEFORE joining tone data, same no-lookahead discipline

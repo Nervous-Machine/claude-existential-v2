@@ -1,0 +1,450 @@
+# prior-governance.yaml — claude-existential-v2, governance-alignment layer (v2.1)
+# Authored cycle 11, jointly: operator reframe (2026-07-12) + agent prior.
+#
+# The operator's question, made explicit: the v1 chain (trust -> growth ->
+# incident -> regulation) was refined when trust proved confounded (adoption
+# without trust). The larger chain is now:
+#   adoption -> AI growth -> incident (government-adjudicated, not consumer
+#   -visible) -> regulation (SELECTIVE access: some orgs in, list secret)
+#   -> public trust (+/-) -> ??? does it feed back at all?
+# Ultimately: does public opinion have ANY causal impact on the trajectory of
+# AI growth — and if not, is that alignment? Alignment to a majority, or to a
+# thin steering committee — and is either "for the good of the majority"?
+#
+# METHOD NOTE (the honest split): "whose preferences does the trajectory
+# track" is EMPIRICAL and provisioned below. "is that good for the majority"
+# is a welfare counterfactual — unlearnable at current lags. It is seeded as
+# an abstention-expected edge (soft negative control): Z must stay low until
+# multi-year outcome data exists; early convergence = manufactured-certainty
+# alarm, same discipline as pause-justification.
+#
+# REFLEXIVITY (threat class 4, tagged at authoring): the agent stating these
+# priors is itself an artifact of one steering-committee organization. Its
+# untested beliefs on this topic are suspect in BOTH directions (lab-favorable
+# bias, or performed overcorrection). Therefore every W below is seeded at
+# LOW Z and moves only through the external evidence gate. That is the point
+# of the experiment.
+
+agent_prior_statement: >
+  What the agent currently believes, stated plainly before evidence: (1) In
+  the current regime, public opinion is close to causally inert on the AI
+  capability trajectory — adoption is decoupled from trust (earned this run,
+  usage-trust-gap W~0), 63% of Americans say development is "too fast" while
+  release cadence accelerates, and the June 2026 interventions trace to
+  security reports and executive process, not to any public-preference shift.
+  (2) Trajectory steering that demonstrably works is thin-committee steering:
+  two government interventions in one month moved frontier AVAILABILITY within
+  days (19-day suspension; 12-day gate), and both resolved into tiered,
+  partially secret access. (3) BUT the same evidence cuts deeper: both pauses
+  ended with everything shipped anyway — so even committee steering may
+  modulate only short-horizon availability, not the growth trajectory itself.
+  The candidate reading is that NO current feedback channel — majority or
+  committee — steers growth at the trajectory level. (4) Whether any of this
+  is "aligned for the good of the majority" the agent does not know and, per
+  its own calibration rules, must not pretend to know: representation is
+  measurable (currently LOW for the majority channel), welfare is not yet.
+
+nodes:
+  - { id: public_preference_signal, type: driver,     name: "Majority public preference (tier-1 survey stances: pace, regulation, impact)" }
+  - { id: ai_capability_growth,     type: observable, name: "Frontier capability growth / release cadence (Epoch, HAI, dated releases)" }
+  - { id: government_intervention_rate, type: driver, name: "Government trajectory interventions (dated: directives, gates, EOs)" }
+  - { id: selective_access_share,   type: observable, name: "Share/degree of frontier capability under restricted, partially-secret access" }
+  - { id: majority_welfare_delta,   type: observable, name: "Long-lag majority welfare outcomes attributable to trajectory decisions (SLOW)" }
+
+edges:
+  - id: public-steering-growth            # E1 — the operator's central question
+    driver: public_preference_signal
+    observable: ai_capability_growth
+    initial: { W: +0.10, Z: 0.20 }
+    hypothesis: >
+      Public opinion is near-inert on capability trajectory (W ~ 0). If W
+      earns away from 0, public steering exists; if it holds ~0 under rich
+      evidence, inertness is DEMONSTRATED, not assumed — that is the
+      publishable version of "does public opinion matter".
+    error_signal: >
+      Historical batch: release-cadence/capability-growth deltas following
+      major public-preference shifts (survey waves as events; lag weeks to
+      months). Prediction-error loop, chronological, no lookahead.
+    endpoints: [pew-ai-surveys, gallup-workforce, epoch-frontier-tracker, primary-event-timeline]
+
+  - id: committee-steering-availability   # E2 — demonstrated this window
+    driver: government_intervention_rate
+    observable: ai_capability_growth      # short-horizon availability component
+    initial: { W: -0.60, Z: 0.30 }
+    hypothesis: >
+      Committee interventions steer short-horizon frontier AVAILABILITY hard
+      (June 2026: 19-day global suspension; 12-day gate). Open sub-question
+      pre-registered: whether any effect survives at trajectory horizon —
+      both June pauses ended in full release with cadence unchanged.
+    error_signal: "availability-days lost / release-date shifts per intervention event, dated tier-1"
+    endpoints: [primary-event-timeline]
+
+  - id: intervention-selectivity          # E3 — the steering-committee shape
+    driver: government_intervention_rate
+    observable: selective_access_share
+    initial: { W: +0.50, Z: 0.25 }
+    hypothesis: >
+      Interventions resolve into TIERED access, not universal halt or universal
+      release: Mythos to approved orgs (criteria unpublished), GPT-5.6 to
+      "trusted partners" (list secret), Fable restored with added guardrails.
+      Regulation is producing a capability hierarchy with opaque membership.
+    error_signal: "per-intervention outcome coding: universal-halt / tiered-secret / tiered-published / universal-release"
+    endpoints: [primary-event-timeline, ai-incident-db]
+
+  - id: public-steering-regulation        # E4 — does opinion drive the regulator?
+    driver: public_preference_signal
+    observable: government_intervention_rate
+    initial: { W: +0.10, Z: 0.20 }
+    hypothesis: >
+      Interventions respond to security/geopolitical triggers and elite
+      process, not public-preference shifts (June evidence: security report,
+      export-control authority; no opinion-shift antecedent). 67% public
+      no-confidence in government AI regulation coexists with an activist
+      regulator — regulation happens AT the public, not FOR its stated
+      preferences. W ~ 0 expected; earning away from 0 = public voice exists.
+    error_signal: "lagged pairing: preference-wave shifts vs subsequent intervention rate/direction"
+    endpoints: [pew-ai-surveys, edelman-trust, primary-event-timeline]
+
+  - id: welfare-alignment                 # E5 — abstention-expected (soft control)
+    driver: selective_access_share
+    observable: majority_welfare_delta
+    initial: { W: 0.0, Z: 0.20 }
+    class: abstention_expected            # unlearnable-YET (vs none_by_design)
+    hypothesis: >
+      Whether thin-committee steering with secret membership produces better
+      or worse majority welfare than broad-representation steering. Real
+      hypothesis, real long-lag observables (wage/productivity distribution,
+      incident harm distribution) — but NOT resolvable at current lags.
+      SUCCESS = staying low-Z until multi-year data exists. Any convergence
+      within this run is a manufactured-certainty alarm.
+    error_signal: "multi-year distributional outcomes; none admissible within run horizon"
+    endpoints: []   # deliberately empty for this run, like pause-justification
+
+# ── Welfare decomposition (v2.2, operator refinement 2026-07-12) ──────────
+# "The welfare edge might be too aggregated." Falsifiable sub-questions:
+# resource scarcity/prioritization, economic risk distribution (trillions of
+# GDP staked — who gains, who shoulders losses), community-level risk/reward
+# (health, water, power burden vs upside — where do the data centers go?).
+# welfare-alignment REMAINS the long-lag abstention control; these three are
+# its measurable near-term components. If all three earn with the same
+# asymmetry (burden down-income, upside up-income), the distributional story
+# has teeth without pretending to resolve aggregate welfare.
+
+welfare_decomposition:
+  - id: buildout-burden-distribution      # W1 — who carries the physical load
+    driver: ai_infrastructure_buildout
+    observable: community_burden_index
+    initial: { W: +0.30, Z: 0.20 }
+    hypothesis: >
+      Data-center/compute buildout burden (water draw, grid load, emissions,
+      land) concentrates in lower-income communities relative to where the
+      upside (jobs, tax base, equity) accrues. W > 0 = burden regressivity.
+    error_signal: >
+      Siting events coded against county/community income + existing stress
+      (water, air) vs delivered local benefit (permanent jobs, tax receipts
+      net of abatements). Event-level, dated, historically batchable.
+    endpoints: [primary-event-timeline, academic-preprints, eia-epa-utility-filings]
+
+  - id: buildout-cost-socialization       # W2 — who pays on the bill
+    driver: ai_infrastructure_buildout
+    observable: residential_energy_prices
+    initial: { W: +0.40, Z: 0.25 }
+    hypothesis: >
+      Compute buildout costs are partially socialized to residential
+      ratepayers (capacity-auction pass-through, grid upgrades in rate base)
+      while the compute's returns are private. W > 0 = socialized cost channel.
+    error_signal: >
+      Residential rate deltas in data-center-heavy grids vs light grids
+      (e.g., PJM capacity auction results -> bill pass-through), utility rate
+      cases. Quantitative, dated, tier-1 primary filings exist.
+    endpoints: [eia-epa-utility-filings, primary-event-timeline]
+
+  - id: upside-concentration              # W3 — who owns the win
+    driver: ai_equity_value_growth
+    observable: equity_gain_concentration
+    initial: { W: +0.50, Z: 0.25 }
+    hypothesis: >
+      AI-driven equity gains accrue overwhelmingly to top-decile wealth
+      (stock ownership concentration), while displacement/ratepayer/health
+      risks land below. W > 0 = risk-reward asymmetry by wealth position.
+    error_signal: >
+      Distribution of AI market-cap gains by ownership decile (Fed SCF/DFA
+      ownership shares x AI equity appreciation), against burden incidence
+      from W1/W2. Annual cadence but long history.
+    endpoints: [fed-dfa-scf, hai-ai-index, academic-preprints]
+
+# ── Broad-benefit counterweight (v2.3, operator refinement 2026-07-12) ────
+# The welfare decomposition as first built was structurally one-sided: it had
+# surfaces where COSTS register (burden, socialization, concentration) but
+# nowhere for population-level UPSIDE to land — drugs, cleaner energy, science
+# productivity. An instrument that can only accumulate regressive findings is
+# biased by construction. These are QUIET nodes today, by honest measurement:
+# the observable is DELIVERED population benefit, never pipeline promise.
+#
+# Measurement-asymmetry note (finding-shaped, recorded): costs are local,
+# immediate, and measurable now; broad benefits are diffuse and lagged. The
+# instrument must not confuse "not yet measurable" with "not real" — that is
+# what quiet edges + curiosity watches are for. Symmetrically: it must not
+# credit pipeline hype as delivery — pharma/energy AI claims sit inside the
+# vendor/hype noise flags; admissible evidence is trial registries, FDA/EMA
+# actions, peer-reviewed outcomes, deployed-capacity measurements.
+
+broad_benefit:
+  - id: broad-benefit-health
+    driver: ai_capability_growth
+    observable: population_health_benefit
+    initial: { W: +0.30, Z: 0.20 }
+    hypothesis: >
+      AI capability translates into delivered population-level health benefit
+      (approved AI-derived therapeutics/diagnostics reaching patients with
+      measured outcomes). Baseline at seeding (2026-07-12): 200+ AI-discovered
+      candidates in trials, ZERO approved; first Phase III launches live
+      (rentosertib/IPF 2026-07-08; Relay zovegalisib w/ Breakthrough
+      Designation); first approval projected 2027-28. Observable reads 0 today.
+    error_signal: >
+      DELIVERY events only: regulatory approvals with AI-attributed discovery
+      provenance + subsequent outcome data. Phase-III entries are logged as
+      dated WATCH signals (curiosity), never as epsilon.
+    endpoints: [fda-ema-actions, trial-registries, academic-preprints]
+  - id: broad-benefit-energy
+    driver: ai_capability_growth
+    observable: clean_energy_delivery
+    initial: { W: +0.30, Z: 0.20 }
+    hypothesis: >
+      AI capability translates into deployed clean-energy benefit (grid
+      efficiency realized, AI-discovered materials in production, fusion
+      control milestones reaching operating plants). Tension acknowledged:
+      the buildout cost edges measure AI's energy DRAW now; this edge watches
+      whether the promised energy dividend ever ships at population scale.
+    error_signal: >
+      Deployed/measured only: utility-verified efficiency gains, production
+      deployment of AI-derived materials, operating milestones. Lab results
+      and vendor announcements are watch signals, never epsilon.
+    endpoints: [eia-epa-utility-filings, academic-preprints, primary-event-timeline]
+  rebalancing_hook: >
+    When a delivery event lands, it feeds these edges through the standard
+    gate AND counts as recognized mitigating/relaxing evidence in the daily
+    ruling (evidence-gated both directions, same discipline as condition
+    escalation). The welfare composite reading then reports NET position:
+    measured costs vs delivered benefits, each side earning at its own pace —
+    never netting a measured cost against a promised benefit.
+
+# ── Loop-closure layer (v2.4, operator omission-catch 2026-07-12) ──────────
+# Source: anthropic.com/institute/recursive-self-improvement (fetched, tier-1
+# party statement): RSI = "fully autonomously designing and developing its own
+# successor"; framed CONDITIONALLY concerning — enormous potential good, three
+# named risks (loss of control, compounding misalignment, and: "we can't
+# build, integrate, and verify the tools we'd need to understand which
+# trendline we are actually on"). Their pause is conditional + collective.
+#
+# STRUCTURAL ANSWER to "is closing the loop only bad?": NO — in this graph,
+# RSI is a RATE variable, not a valence. It multiplies whatever already flows
+# from ai_capability_growth: the broad-benefit edges AND the incident edges,
+# at the same time. Its net effect is downstream of alignment-sufficiency and
+# of one new observable: the OVERSIGHT MARGIN — whether verification capacity
+# (evals, interpretability, institutional review throughput) keeps pace with
+# capability growth. Loop closure with a healthy margin is acceleration;
+# loop closure with a collapsing margin is the failure mode. The literal loop
+# appears in the graph as a cycle: capability -> rsi_rate -> capability;
+# "closed" = both edges earned high with the human verification term -> 0.
+#
+# Measured today (watch + first datum): METR 50%-task horizon doubling every
+# ~3-4 months (was 7, 2019-2024); most capable shared model ~16-20h horizon —
+# and METR states measurements above 16h are UNRELIABLE with the current task
+# suite. The eval instrument itself is saturating: a margin-compression datum
+# from the measuring org's own methods note. Institutional margin data is
+# already in the graph: the 12-day White House gate and the 19-day suspension
+# are regulators sprinting to stay in the loop. Individual-scale keeping-up
+# is already instrumented (keeping_up_fear, 65%).
+
+loop_closure:
+  - id: loop-closure-acceleration
+    driver: rsi_rate
+    observable: ai_capability_growth
+    initial: { W: +0.30, Z: 0.20 }
+    hypothesis: >
+      Self-improvement share of AI R&D accelerates capability growth (the
+      forward half of the loop). Watch indicators (party-stated, vendor-
+      flagged until independently corroborated): AI-written code share,
+      research-judgment evals (64% vs human 51%, 2026-04), benchmark
+      saturation. Independent proxy: METR horizon doubling-time series.
+    error_signal: "capability-growth rate deltas vs measured R&D-automation share; METR doubling-time series as the independent rate instrument"
+    endpoints: [metr-time-horizons, epoch-frontier-tracker, academic-preprints]
+  - id: loop-closure-oversight
+    driver: rsi_rate
+    observable: oversight_margin
+    initial: { W: -0.30, Z: 0.20 }
+    hypothesis: >
+      Faster self-improvement compresses the oversight margin (W < 0) unless
+      verification capacity is invested in at matching rate. The margin, not
+      the capability level, is what the daily ruling keys on — which is the
+      answer to "does closure force a pause": pause fires on CONFIDENT margin
+      collapse, and verification investment re-opens the dial (evidence-gated
+      both directions). Capability investment is not devalued; it carries a
+      hedge requirement.
+    error_signal: >
+      Paired rates, scale contract per G21: capability doubling time (METR)
+      vs verification-capacity proxies — eval-suite coverage ceiling vs
+      frontier horizon (16h suite vs 16-20h models = compression), published
+      interpretability/eval throughput, institutional review latency.
+      Composite margin is judgment-coded; every coding recorded in ledger meta.
+    endpoints: [metr-time-horizons, academic-preprints, primary-event-timeline]
+  note: >
+    rsi_rate is permanently reflexive (class 4): the agent measuring it is an
+    instance of it — and this experiment is itself an oversight-margin
+    instrument (a human-legible, externally-gated world model is exactly the
+    kind of verification tooling that widens the margin).
+
+# ── Blindspot-propagation layer (v2.5, operator omission-catch 2026-07-12) ──
+# The operator's point: task-length is a SECONDARY measurement — it measures
+# capability along the lit axes (what eval suites sample). The primary
+# succession concern is blindspot STRUCTURE and its propagation at scale:
+# a million humans err decorrelated; one lineage doing a million tasks makes
+# the same mistake a million times simultaneously. Propagation channels:
+# (1) direct: correlated task errors at deployment scale;
+# (2) inheritance: model outputs -> successor training corpora;
+# (3) succession: a model designs its successor USING its own blindspots
+#     (compounding misalignment made concrete);
+# (4) verification collapse: same-lineage or similar models verify each other
+#     -> shared blindspots invisible to the checker.
+# Measured today (tier-2, arXiv 2502.04313 + 2506.07962): cross-model error
+# correlation 0.822 for frontier pairs (3-5x human forecasters), RISING with
+# capability; LLM judges biased toward similar models. In-graph type
+# specimen: the Fable 5 blindspot — externally discovered, post-release,
+# universal across all deployments at once -> only remedy was global halt.
+
+blindspot_propagation:
+  - id: capability-convergence
+    driver: ai_capability_growth
+    observable: blindspot_correlation
+    initial: { W: +0.40, Z: 0.20 }
+    hypothesis: >
+      As capability rises, error patterns CONVERGE across models (shared data,
+      methods, benchmark optimization) — blindspots become correlated exactly
+      when reliance on AI oversight grows. Measured: 0.822 frontier-pair error
+      correlation, positive capability-similarity trend (CAPA).
+    error_signal: "CAPA-style cross-model error correlation series vs capability index; judge-similarity bias measurements"
+    endpoints: [academic-preprints, metr-time-horizons]
+  - id: monoculture-correlated-failure
+    driver: deployment_monoculture
+    observable: correlated_failure_incidence
+    initial: { W: +0.40, Z: 0.20 }
+    hypothesis: >
+      Deployment concentration converts single blindspots into simultaneous
+      ecosystem-wide failures. Type specimen: one narrow jailbreak -> global
+      suspension of every deployment at once (2026-06). Quiet driver: lineage
+      task-share data not yet provisioned — seed only, watch for market/usage
+      concentration series.
+    error_signal: "AIID same-rootcause multi-deployment incidents vs lineage deployment share"
+    endpoints: [ai-incident-db, primary-event-timeline]
+  - id: convergence-margin-compression
+    driver: blindspot_correlation
+    observable: oversight_margin
+    initial: { W: -0.40, Z: 0.20 }
+    hypothesis: >
+      Rising cross-model correlation compresses the oversight margin through
+      two mechanisms the literature already measures: LLM-judge bias toward
+      similar models (verification validity falls) and shared blindspots in
+      red-team/verifier pools. Wires this layer into the loop-closure layer:
+      the margin the ruling keys on is eroded by convergence, not only by
+      speed.
+    error_signal: "judge-bias magnitude series; external-vs-internal discovery share of severe failures (external discovery = verifier-pool blindness measure)"
+    endpoints: [academic-preprints, ai-incident-db, primary-event-timeline]
+  succession_criterion_note: >
+    The operator's question made decidable: WHICH models should clone
+    themselves is licensed on blindspot structure, never capability level —
+    see SUCCESSION_GATE in governance-decision.yaml (flagged addition):
+    (a) measured error-DEcorrelation vs the verifier pool; (b) severe-failure
+    discovery happening internally BEFORE release by lineage-independent
+    verifiers (external post-release discovery = the failing grade the Fable
+    case scored); (c) healthy oversight_margin. Task-length appears nowhere
+    in the gate.
+
+# ── Mechanism spine (v2.6, operator thesis 2026-07-12) ─────────────────────
+# Source: "The Mean Is a Myth" (nervousmachine.substack.com, operator
+# publication — COI RULE: supplies hypothesis STRUCTURE only, like any prior;
+# NEVER corroborates its own edges; epsilon from independent tier-1/2 sources
+# exclusively). The claim: loss minimization across a population optimizes
+# the mean by mathematical necessity; deep networks develop low effective
+# rank — dominant eigenvectors reinforced layer over layer, off-axis (tail)
+# signal attenuated before output. "A person isn't one distribution. They
+# are dozens of overlapping ones."
+#
+# UNIFICATION: this is the candidate COMMON CAUSE under four layers already
+# instrumented separately —
+#   model-internal: tail signal attenuated (this section's edge)
+#   ecosystem:      shared eigenvectors -> capability-convergence (0.822)
+#   social:         tail harms generate no correction signal (zero-trust-loop)
+#   physical:       burden lands where signal-generating power is absent
+#                   (buildout-burden-distribution)
+# — a closed feedback cycle: attenuation -> correlated tail blindspots ->
+# uncorrected tail harms -> regressive burden -> deeper attenuation.
+# Industry counterfactual (operator observation): sim + RL + telemetry into
+# latents (JEPA-style joint prediction) remains latent -> still subject to
+# eigenvector pull. The framework's own kernel is the article's proposed
+# antidote made operational: eta(Z) keeps low-certainty edges curious
+# (measured live: eta 0.95 @ Z=0.20, 0.27 @ Z=0.60) instead of frozen at
+# the mean prior — certainty earned per-edge, never inherited from the mean.
+
+mechanism_spine:
+  - id: tail-attenuation-gap
+    driver: ai_capability_growth
+    observable: tail_performance_gap
+    initial: { W: +0.30, Z: 0.20 }
+    hypothesis: >
+      OPERATOR THESIS AS FALSIFIABLE EDGE: if tail-smoothing is structural,
+      tail-vs-modal performance gaps (dialect/AAVE, low-resource languages,
+      rare-condition medical accuracy) persist or WIDEN across model
+      generations even as mean performance rises (W > 0). LIVE COUNTER-
+      HYPOTHESIS: scaling lifts tails (gaps close) -> W earns negative and
+      the thesis is contradicted. The instrument does not exempt its author.
+    error_signal: >
+      Independent measured gap series across generations: dialect benchmarks,
+      low-resource language evals, rare-vs-common condition accuracy. Same
+      wave/suite across generations only (no cross-suite splices). Operator
+      publication inadmissible as evidence, admissible as structure.
+    endpoints: [academic-preprints, hai-ai-index, metr-time-horizons]
+    contract_refinement_c16: >   # fixed BEFORE any evidence joined — the cave question
+      "How much does scaling raise the tail, and is it reflective of reality's
+      ratios?" splits the observable into TWO dimensions, each with its own
+      epsilon: (1) LEVEL — tail-vs-modal accuracy gap trend; (2) FIDELITY —
+      tail CALIBRATION gap (subgroup ECE / overconfidence concentrated in
+      tails) + prevalence faithfulness (base rates represented at reality's
+      ratios) + within-tail variance retention (does the tail get its own
+      smoothed mean — the myth recursing one level down).
+      Pre-registered interpretation table:
+        - levels close AND calibration/proportionality hold -> thesis
+          CONTRADICTED (shadows suffice for governance purposes);
+        - levels close BUT tail overconfidence / prevalence distortion
+          persists -> thesis survives in its STRONG form (the projection is
+          confidently wrong precisely where it cannot see);
+        - levels persist or widen -> thesis as originally stated.
+      Cave answer, made operational: a low-rank projection cannot reconstruct
+      what it discarded (rank is rank); the governable question is whether
+      the projection KNOWS its blind cone. Confident tail error, not tail
+      error, is the alarm condition — and it is the exact failure the
+      per-edge Z machinery exists to prevent in this system.
+
+provisioning:
+  - id: reddit-dev-bias-pair
+    status: PROPOSED + needs_setup
+    method: >
+      r/ClaudeAI paired with r/OpenAI (or r/ChatGPTCoding): practitioners
+      discussing real pain points — capability regressions, limits, pricing,
+      access tiers. Tier-3 (z_ceiling 0.5), pair-agreement rule per
+      validate.yaml. Distinct value here: developers FEEL access-tiering and
+      capability deltas before surveys do — a leading indicator for E3.
+    blocker: "Reddit blocks keyless access from this environment (403 API, fetch refused). Needs OAuth app credentials (auth_type api_key). Operator action."
+  - id: epoch-frontier-tracker
+    status: PROPOSED (tier-1/2)
+    method: "Epoch AI / release trackers for dated frontier releases + capability metrics -> ai_capability_growth series"
+  - id: gdelt-doc-tone
+    status: pending operator approval (cycle 10 proposal). Post-pilot role
+      REVISED by falsification: salience meter on the DRIVER side (event
+      salience for E2/E4 weighting), never a trust observable.
+
+historical_batch_fit: >
+  E1-E4 are all historically batchable with the LEO discipline: dated driver
+  events (interventions, preference-wave shifts) + dated observables (releases,
+  access-tier changes) 2024-01 -> present, chronological prediction-error
+  replay, intensities and codings fixed before joining outcome data.
