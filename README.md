@@ -36,6 +36,7 @@ accused of being tuned to.
 | [`governance-decision.yaml`](governance-decision.yaml) | Decision function **v2** — rulings №1–3 stand permanently as records under it |
 | [`governance-decision-v3-draft.yaml`](governance-decision-v3-draft.yaml) | Decision function **v3** — adopted 2026-07-15, in force from cycle 20 (the `-draft` filename is kept because ledger events reference it; the adoption event, not the filename, is the authority) |
 | [`validate.yaml`](validate.yaml) | Evidence admission: source tiers and pricing, single-source-type Z ceiling, noise flags, bias pairs, liveness SLAs, the human-interaction contract |
+| [`verification-instrument-spec.md`](verification-instrument-spec.md) | **The exit condition, specified**: what a capability-verification instrument must satisfy for its measurement to be admissible against the pause verdict (adopted 2026-07-16, before any candidate measurement exists) — 7 requirement families, each traced to an observed eval failure; buildable as-is by any eval organization |
 | [`historical-run.yaml`](historical-run.yaml) | Historical-replay contracts (no-lookahead discipline) |
 | [`publication-criteria.md`](publication-criteria.md) | Pre-registered finding types F1–F6 and the stopping rule — fixed before the scheduled run began |
 
