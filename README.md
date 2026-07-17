@@ -31,7 +31,7 @@ accused of being tuned to.
 | [`prior.yaml`](prior.yaml) | The core belief graph: seeds, scale contracts, the negative control designed to be unlearnable |
 | [`prior-governance.yaml`](prior-governance.yaml) | The governance-layer edges (internal amendments v2.1–v2.6) |
 | [`prior-governance-v2.3-amendment.yaml`](prior-governance-v2.3-amendment.yaml) | Public-provenance rule, actor metadata + lineage-COI rule, exposure edges (renumbered v2.8 on adoption) |
-| [`prior-governance-v2.4-amendment.yaml`](prior-governance-v2.4-amendment.yaml) | The race family (R1–R5), double-COI pre-registration, asymmetric-observability mechanics (renumbered v2.9; **not yet adopted** — its parent reads NO DATA) |
+| [`prior-governance-v2.4-amendment.yaml`](prior-governance-v2.4-amendment.yaml) | The race family (R1–R5), double-COI pre-registration, asymmetric-observability mechanics (renumbered v2.9; **adopted 2026-07-17** — edges seeded unearned; first ε requires a dated driver-response pair, never a release event alone) |
 | [`prior-governance-v2.7-amendment.yaml`](prior-governance-v2.7-amendment.yaml) | Parent-node panel, evidence record columns, domain surprise scales — the balance layer |
 | [`governance-decision.yaml`](governance-decision.yaml) | Decision function **v2** — rulings №1–3 stand permanently as records under it |
 | [`governance-decision-v3-draft.yaml`](governance-decision-v3-draft.yaml) | Decision function **v3** — adopted 2026-07-15, in force from cycle 20 (the `-draft` filename is kept because ledger events reference it; the adoption event, not the filename, is the authority) |
